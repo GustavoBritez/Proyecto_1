@@ -1,0 +1,1 @@
+Al ejecutar por primera vez te va a pedir el RUNTIME.NET, es necesario para poder utilizar el programa. Se baja gratis de Microsoft.

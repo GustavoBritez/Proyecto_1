@@ -1,0 +1,5 @@
+C:\Users\Laboratorio\Desktop\Seba\Transformador\Transformador\Transformador\bin\Release\net9.0-windows\app.publish\Transformador.exe
+C:\Users\Laboratorio\Desktop\Seba\Transformador\Transformador\Transformador\bin\Release\net9.0-windows\app.publish\Transformador.dll
+C:\Users\Laboratorio\Desktop\Seba\Transformador\Transformador\Transformador\bin\Release\net9.0-windows\app.publish\Transformador.deps.json
+C:\Users\Laboratorio\Desktop\Seba\Transformador\Transformador\Transformador\bin\Release\net9.0-windows\app.publish\Transformador.runtimeconfig.json
+C:\Users\Laboratorio\Desktop\Seba\Transformador\Transformador\Transformador\bin\Release\net9.0-windows\app.publish\Transformador.pdb

@@ -14,25 +14,27 @@ namespace Transformador
 
         private void btnSubir_Click(object sender, EventArgs e)
         {
-            using (FormCarga formCarga = new FormCarga())
-            {
-                if (formCarga.ShowDialog() == DialogResult.OK)
-                {
-                    dgvMEsperado.CurrentCellChanged -= Grid_CurrentCellChanged;
-                    dgvMEnviado.CurrentCellChanged -= Grid_CurrentCellChanged;
 
-                    CargarMapaEspecifico(formCarga.LineasEsperado, dgvMEsperado);
-                    CargarMapaEspecifico(formCarga.LineasEnviado, dgvMEnviado, formCarga.LineasEsperado);
 
-                    dgvMEsperado.CurrentCellChanged += Grid_CurrentCellChanged;
-                    dgvMEnviado.CurrentCellChanged += Grid_CurrentCellChanged;
-                }
-            }
+            var (LineasEsperado, LineasEnviado) = Archivo.LeerMapasDesdeArchivo();
+            
+            dgvMEsperado.CurrentCellChanged -= Grid_CurrentCellChanged;
+            dgvMEnviado.CurrentCellChanged -= Grid_CurrentCellChanged;
+
+            CargarMapaEspecifico(LineasEsperado, dgvMEsperado);
+            CargarMapaEspecifico(LineasEnviado, dgvMEnviado, LineasEsperado);
+
+            dgvMEsperado.CurrentCellChanged += Grid_CurrentCellChanged;
+            dgvMEnviado.CurrentCellChanged += Grid_CurrentCellChanged;
+            
+            VistaMapas.ActiveForm.Text = $"Comparación de Mapas - {Archivo.nameFile}";
+
         }
 
         /// <summary>
         /// Sincroniza la celda seleccionada entre dgvMEsperado y dgvMEnviado en tiempo real.
         /// </summary>
+        string nombrearchivo = null;
         private void Grid_CurrentCellChanged(object sender, EventArgs e)
         {
             DataGridView gridOrigen = (DataGridView)sender;

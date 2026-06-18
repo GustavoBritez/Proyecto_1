@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Configuration;
 using System.IO;
+using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 
 namespace Transformador
@@ -9,6 +11,9 @@ namespace Transformador
         /// <summary>
         /// Lee un archivo de mapa buscando desde la carpeta de ejecución hacia la raíz del proyecto.
         /// </summary>
+        public static string nameFile { get; set; } 
+
+
         public static (string[] esperado, string[] enviado) LeerMapasDesdeArchivo()
         {
             using (OpenFileDialog openFileDialog = new OpenFileDialog())
@@ -18,15 +23,16 @@ namespace Transformador
                 openFileDialog.FilterIndex = 1;
                 openFileDialog.RestoreDirectory = true;
                 openFileDialog.Title = "Seleccionar Mapa (Archivo TXT)";
-
+               
                 if (openFileDialog.ShowDialog() == DialogResult.OK)
                 {
                     try
                     {
+                        nameFile = Path.GetFileName(openFileDialog.FileName);
                         string contenidoCompleto = File.ReadAllText(openFileDialog.FileName);
-
+                        
                         string[] bloques = contenidoCompleto.Split(new string[] { "\r\n\r\n", "\n\n" }, StringSplitOptions.RemoveEmptyEntries);
-
+                       
                         if (bloques.Length >= 2)
                         {
                             string[] lineasEsperado = bloques[0].Split(new string[] { "\r\n", "\n" }, StringSplitOptions.None);
@@ -39,6 +45,7 @@ namespace Transformador
                             MessageBox.Show("El archivo no contiene la estructura esperada de dos mapas separados por un espacio en blanco.",
                                             "Estructura Inválida", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                         }
+
                     }
                     catch (Exception ex)
                     {
@@ -46,8 +53,16 @@ namespace Transformador
                                         "Error de Lectura", MessageBoxButtons.OK, MessageBoxIcon.Error);
                     }
                 }
+                
+                
             }
             return (new string[0], new string[0]);
+        }
+
+        public string ObtenerNomArchivo()
+        {
+            string nombre = Path.GetTempFileName(); 
+            return nombre;
         }
     }
 }

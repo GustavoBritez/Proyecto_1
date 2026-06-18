@@ -1,6 +1,9 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\Transformador",
+    "\\Transformador\\Transformador"
   ],
+  "SelectedNode": "\\Transformador\\Transformador\\FormCarga.cs",
   "PreviewInSolutionExplorer": false
 }
