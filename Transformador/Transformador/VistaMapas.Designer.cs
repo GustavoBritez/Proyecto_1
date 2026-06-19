@@ -39,11 +39,14 @@
             // 
             // dgvMEsperado
             // 
+            dgvMEsperado.AllowUserToResizeColumns = false;
+            dgvMEsperado.AllowUserToResizeRows = false;
             dgvMEsperado.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvMEsperado.Location = new Point(12, 12);
             dgvMEsperado.Name = "dgvMEsperado";
             dgvMEsperado.Size = new Size(928, 674);
             dgvMEsperado.TabIndex = 0;
+            dgvMEsperado.Scroll += dgvMEsperado_Scroll;
             // 
             // btnSubir
             // 
@@ -75,11 +78,14 @@
             // 
             // dgvMEnviado
             // 
+            dgvMEnviado.AllowUserToResizeColumns = false;
+            dgvMEnviado.AllowUserToResizeRows = false;
             dgvMEnviado.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvMEnviado.Location = new Point(946, 12);
             dgvMEnviado.Name = "dgvMEnviado";
             dgvMEnviado.Size = new Size(928, 674);
             dgvMEnviado.TabIndex = 4;
+            dgvMEnviado.Scroll += dgvMEnviado_Scroll;
             // 
             // VistaMapas
             // 

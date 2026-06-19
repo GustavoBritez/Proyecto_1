@@ -8,19 +8,19 @@
     "net9.0-windows": []
   },
   "packageFolders": {
-    "C:\\Users\\Laboratorio\\.nuget\\packages\\": {}
+    "C:\\Users\\sebyb\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Laboratorio\\Desktop\\Seba\\Transformador\\Transformador\\Transformador\\Transformador.csproj",
+      "projectUniqueName": "D:\\Robotica\\Transformador\\Transformador\\Transformador\\Transformador.csproj",
       "projectName": "Transformador",
-      "projectPath": "C:\\Users\\Laboratorio\\Desktop\\Seba\\Transformador\\Transformador\\Transformador\\Transformador.csproj",
-      "packagesPath": "C:\\Users\\Laboratorio\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Laboratorio\\Desktop\\Seba\\Transformador\\Transformador\\Transformador\\obj\\",
+      "projectPath": "D:\\Robotica\\Transformador\\Transformador\\Transformador\\Transformador.csproj",
+      "packagesPath": "C:\\Users\\sebyb\\.nuget\\packages\\",
+      "outputPath": "D:\\Robotica\\Transformador\\Transformador\\Transformador\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Laboratorio\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\sebyb\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [

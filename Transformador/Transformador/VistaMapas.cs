@@ -17,7 +17,7 @@ namespace Transformador
 
 
             var (LineasEsperado, LineasEnviado) = Archivo.LeerMapasDesdeArchivo();
-            
+
             dgvMEsperado.CurrentCellChanged -= Grid_CurrentCellChanged;
             dgvMEnviado.CurrentCellChanged -= Grid_CurrentCellChanged;
 
@@ -26,7 +26,7 @@ namespace Transformador
 
             dgvMEsperado.CurrentCellChanged += Grid_CurrentCellChanged;
             dgvMEnviado.CurrentCellChanged += Grid_CurrentCellChanged;
-            
+
             VistaMapas.ActiveForm.Text = $"Comparación de Mapas - {Archivo.nameFile}";
 
         }
@@ -209,5 +209,21 @@ namespace Transformador
             }
         }
 
+        private void dgvMEsperado_Scroll(object sender, ScrollEventArgs e)
+        {
+            if (e.ScrollOrientation == ScrollOrientation.VerticalScroll)
+            {
+                // Le decimos al dgv2 que su primera fila visible sea la misma que la del dgv1
+                dgvMEnviado.FirstDisplayedScrollingRowIndex = dgvMEsperado.FirstDisplayedScrollingRowIndex;
+            }
+        }
+
+        private void dgvMEnviado_Scroll(object sender, ScrollEventArgs e)
+        {
+            if (e.ScrollOrientation == ScrollOrientation.VerticalScroll)
+            {
+                dgvMEsperado.FirstDisplayedScrollingRowIndex = dgvMEnviado.FirstDisplayedScrollingRowIndex;
+            }
+        }
     }
 }

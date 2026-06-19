@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Transformador")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+30af498360168f490eb2962f0ad97fced9e02ebb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9e5be15c5a669f67d3115487c62fb10bf3abdcef")]
 [assembly: System.Reflection.AssemblyProductAttribute("Transformador")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Transformador")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
