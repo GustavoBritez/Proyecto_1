@@ -56,7 +56,7 @@ namespace Transformador
                 
                 
             }
-            return (new string[0], new string[0]);
+            return (null, null);
         }
 
         public string ObtenerNomArchivo()

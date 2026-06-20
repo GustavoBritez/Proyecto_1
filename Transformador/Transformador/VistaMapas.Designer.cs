@@ -50,7 +50,7 @@
             // 
             // btnSubir
             // 
-            btnSubir.Location = new Point(825, 692);
+            btnSubir.Location = new Point(875, 692);
             btnSubir.Name = "btnSubir";
             btnSubir.Size = new Size(129, 38);
             btnSubir.TabIndex = 3;
@@ -91,7 +91,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1881, 734);
+            ClientSize = new Size(1881, 755);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(dgvMEnviado);
@@ -99,7 +99,8 @@
             Controls.Add(dgvMEsperado);
             Name = "VistaMapas";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Form1";
+            Text = "Mapa:";
+            Load += VistaMapas_Load;
             ((System.ComponentModel.ISupportInitialize)dgvMEsperado).EndInit();
             ((System.ComponentModel.ISupportInitialize)dgvMEnviado).EndInit();
             ResumeLayout(false);

@@ -17,7 +17,10 @@ namespace Transformador
 
 
             var (LineasEsperado, LineasEnviado) = Archivo.LeerMapasDesdeArchivo();
-
+            if (LineasEnviado == null || LineasEnviado == null)
+            {
+                return;
+            }
             dgvMEsperado.CurrentCellChanged -= Grid_CurrentCellChanged;
             dgvMEnviado.CurrentCellChanged -= Grid_CurrentCellChanged;
 
@@ -27,7 +30,7 @@ namespace Transformador
             dgvMEsperado.CurrentCellChanged += Grid_CurrentCellChanged;
             dgvMEnviado.CurrentCellChanged += Grid_CurrentCellChanged;
 
-            VistaMapas.ActiveForm.Text = $"Comparación de Mapas - {Archivo.nameFile}";
+            VistaMapas.ActiveForm.Text = $"Mapa: {Archivo.nameFile}";
 
         }
 
@@ -208,13 +211,16 @@ namespace Transformador
                     break;
             }
         }
-
+        //Sincronización de scroll entre ambos DataGridView para mantener la vista alineada.
         private void dgvMEsperado_Scroll(object sender, ScrollEventArgs e)
         {
             if (e.ScrollOrientation == ScrollOrientation.VerticalScroll)
             {
-                // Le decimos al dgv2 que su primera fila visible sea la misma que la del dgv1
                 dgvMEnviado.FirstDisplayedScrollingRowIndex = dgvMEsperado.FirstDisplayedScrollingRowIndex;
+            }
+            else if (e.ScrollOrientation == ScrollOrientation.HorizontalScroll)
+            {
+                dgvMEnviado.FirstDisplayedScrollingColumnIndex = dgvMEsperado.FirstDisplayedScrollingColumnIndex;
             }
         }
 
@@ -222,7 +228,95 @@ namespace Transformador
         {
             if (e.ScrollOrientation == ScrollOrientation.VerticalScroll)
             {
-                dgvMEsperado.FirstDisplayedScrollingRowIndex = dgvMEnviado.FirstDisplayedScrollingRowIndex;
+                if (dgvMEsperado.FirstDisplayedScrollingRowIndex >= 0)
+                {
+                    dgvMEnviado.FirstDisplayedScrollingRowIndex = dgvMEsperado.FirstDisplayedScrollingRowIndex;
+                }
+            }
+            else if (e.ScrollOrientation == ScrollOrientation.HorizontalScroll)
+            {
+                if (dgvMEsperado.FirstDisplayedScrollingColumnIndex >= 0)
+                {
+                    dgvMEnviado.FirstDisplayedScrollingColumnIndex = dgvMEsperado.FirstDisplayedScrollingColumnIndex;
+                }
+            }
+        }
+
+        
+
+        private void VistaMapas_Load(object sender, EventArgs e)
+        {
+            dgvMEsperado.MouseWheel += Dgv_MouseWheelZoom;
+            dgvMEnviado.MouseWheel += Dgv_MouseWheelZoom;
+        }
+        private void Dgv_MouseWheelZoom(object sender, MouseEventArgs e)
+        {
+            
+            if (ModifierKeys.HasFlag(Keys.Control))
+            {
+                // Bloqueamos el scroll vertical 
+                if (e is HandledMouseEventArgs hme)
+                {
+                    hme.Handled = true;
+                }
+
+                DataGridView dgv = sender as DataGridView;
+                if (dgv == null || dgv.Columns.Count == 0) return;
+
+                //Que celda está bajo el cursor para centrar el zoom
+                var hitTest = dgv.HitTest(e.X, e.Y);
+                int filaHover = hitTest.RowIndex;
+                int colHover = hitTest.ColumnIndex;
+
+                
+                int tamanoActual = dgvMEsperado.Columns[0].Width; 
+                int paso = 1; // Velocidad del zoom (cuántos píxeles cambia por cada giro de la rueda)
+
+                
+                int nuevoTamano = (e.Delta > 0) ? tamanoActual + paso : tamanoActual - paso;
+
+                // límites mínimos y máximos para que no desaparezca ni se vuelva gigante
+                if (nuevoTamano < 5) nuevoTamano = 5;
+                if (nuevoTamano > 40) nuevoTamano = 40; // Ajusta este máximo a tu gusto
+                if (nuevoTamano == tamanoActual) return;
+
+                
+                dgvMEsperado.SuspendLayout();
+                dgvMEnviado.SuspendLayout();
+
+                for (int i = 0; i < dgvMEsperado.Columns.Count; i++) dgvMEsperado.Columns[i].Width = nuevoTamano;
+                for (int i = 0; i < dgvMEnviado.Columns.Count; i++) dgvMEnviado.Columns[i].Width = nuevoTamano;
+                for (int i = 0; i < dgvMEsperado.Rows.Count; i++) dgvMEsperado.Rows[i].Height = nuevoTamano;
+                for (int i = 0; i < dgvMEnviado.Rows.Count; i++) dgvMEnviado.Rows[i].Height = nuevoTamano;
+
+                dgvMEsperado.ResumeLayout();
+                dgvMEnviado.ResumeLayout();
+
+                
+                if (filaHover >= 0 && colHover >= 0)
+                {
+                    
+                    int offsetFilas = e.Y / nuevoTamano;
+                    int offsetCols = e.X / nuevoTamano;
+
+                    
+                    int nuevaFilaPrimera = Math.Max(0, filaHover - offsetFilas);
+                    int nuevaColPrimera = Math.Max(0, colHover - offsetCols);
+
+                    try
+                    {
+                        
+                        dgvMEsperado.FirstDisplayedScrollingRowIndex = nuevaFilaPrimera;
+                        dgvMEsperado.FirstDisplayedScrollingColumnIndex = nuevaColPrimera;
+
+                        dgvMEnviado.FirstDisplayedScrollingRowIndex = nuevaFilaPrimera;
+                        dgvMEnviado.FirstDisplayedScrollingColumnIndex = nuevaColPrimera;
+                    }
+                    catch
+                    {
+                        MessageBox.Show("No se pudo centrar el zoom en la posición del cursor. Intenta acercar o alejar un poco más para ajustar la vista.", "Zoom", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
             }
         }
     }

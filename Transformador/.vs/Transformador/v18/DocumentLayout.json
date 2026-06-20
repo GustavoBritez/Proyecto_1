@@ -7,12 +7,12 @@
       "RelativeMoniker": "D:0:0:{1F0754EC-2357-4333-A8C8-74BB941F4451}|Transformador\\Transformador.csproj|solutionrelative:transformador\\vistamapas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1F0754EC-2357-4333-A8C8-74BB941F4451}|Transformador\\Transformador.csproj|d:\\robotica\\transformador\\transformador\\transformador\\vistamapas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "AbsoluteMoniker": "D:0:0:{1F0754EC-2357-4333-A8C8-74BB941F4451}|Transformador\\Transformador.csproj|D:\\Robotica\\Transformador\\Transformador\\transformador\\vistamapas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{1F0754EC-2357-4333-A8C8-74BB941F4451}|Transformador\\Transformador.csproj|solutionrelative:transformador\\vistamapas.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{1F0754EC-2357-4333-A8C8-74BB941F4451}|Transformador\\Transformador.csproj|d:\\robotica\\transformador\\transformador\\transformador\\formcarga.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}",
-      "RelativeMoniker": "D:0:0:{1F0754EC-2357-4333-A8C8-74BB941F4451}|Transformador\\Transformador.csproj|solutionrelative:transformador\\formcarga.resx||{81828910-B8B3-4D2B-99A3-067027C180C1}"
+      "AbsoluteMoniker": "D:0:0:{1F0754EC-2357-4333-A8C8-74BB941F4451}|Transformador\\Transformador.csproj|d:\\robotica\\transformador\\transformador\\transformador\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1F0754EC-2357-4333-A8C8-74BB941F4451}|Transformador\\Transformador.csproj|solutionrelative:transformador\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{1F0754EC-2357-4333-A8C8-74BB941F4451}|Transformador\\Transformador.csproj|d:\\robotica\\transformador\\transformador\\transformador\\archivo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -39,13 +39,15 @@
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "FormCarga.resx",
-              "DocumentMoniker": "D:\\Robotica\\Transformador\\Transformador\\Transformador\\FormCarga.resx",
-              "RelativeDocumentMoniker": "Transformador\\FormCarga.resx",
-              "ToolTip": "D:\\Robotica\\Transformador\\Transformador\\Transformador\\FormCarga.resx",
-              "RelativeToolTip": "Transformador\\FormCarga.resx",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001005|",
-              "WhenOpened": "2026-06-18T20:25:46.873Z"
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Robotica\\Transformador\\Transformador\\Transformador\\Program.cs",
+              "RelativeDocumentMoniker": "Transformador\\Program.cs",
+              "ToolTip": "D:\\Robotica\\Transformador\\Transformador\\Transformador\\Program.cs",
+              "RelativeToolTip": "Transformador\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-20T15:13:00.013Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -55,9 +57,10 @@
               "RelativeDocumentMoniker": "Transformador\\Archivo.cs",
               "ToolTip": "D:\\Robotica\\Transformador\\Transformador\\Transformador\\Archivo.cs",
               "RelativeToolTip": "Transformador\\Archivo.cs",
-              "ViewState": "AgIAAAsAAAAAAAAAAAAQwA4AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABkAAAAAAAAAAADwvzoAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-18T19:26:05.133Z"
+              "WhenOpened": "2026-06-18T19:26:05.133Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -79,7 +82,7 @@
               "RelativeDocumentMoniker": "Transformador\\VistaMapas.cs",
               "ToolTip": "D:\\Robotica\\Transformador\\Transformador\\Transformador\\VistaMapas.cs",
               "RelativeToolTip": "Transformador\\VistaMapas.cs",
-              "ViewState": "AgIAAM0AAAAAAAAAAAAuwOAAAABKAAAAAAAAAA==",
+              "ViewState": "AgIAABAAAAAAAAAAAADwvyAAAABFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-01T16:44:51.049Z",
               "EditorCaption": ""
